@@ -91,7 +91,8 @@ const errorText = $('#error');
 const cards = [...document.querySelectorAll('.film')];
 const editions = ['narration', 'music'];
 let active = 0;
-let audio = 0;
+// Keep existing shared links intact. Only the initial library selection changes.
+let audio = editions.indexOf('music');
 let generation = 0;
 let timer = 0;
 let tipTimer = 0;
@@ -273,5 +274,5 @@ video.addEventListener('waiting', showWait);
 video.addEventListener('pause', clearWait);
 video.addEventListener('ended', () => { bigPlay.hidden = false; });
 window.addEventListener('hashchange', syncRoute);
-selectAudio(0);
+selectAudio(audio);
 syncRoute();

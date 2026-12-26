@@ -94,6 +94,7 @@ let active = 0;
 let audio = 0;
 let generation = 0;
 let timer = 0;
+let tipTimer = 0;
 
 function hashOf(index, edition) {
   return '#' + films[index].key + ((index && edition) ? '-music' : '');
@@ -136,12 +137,19 @@ function selectAudio(edition) {
 
 function clearWait() {
   clearTimeout(timer);
+  clearTimeout(tipTimer);
   loading.hidden = true;
+  loading.textContent = 'Loading video…';
 }
 function showWait() {
   clearWait();
   if (!video.paused && dialog.open) {
     timer = setTimeout(() => { if (!video.paused && !video.error) loading.hidden = false; }, 550);
+    tipTimer = setTimeout(() => {
+      if (!video.paused && !video.error && video.readyState < 3) {
+        loading.textContent = 'Still buffering. You can also download the MP4 below.';
+      }
+    }, 12000);
   }
 }
 function handleError() {

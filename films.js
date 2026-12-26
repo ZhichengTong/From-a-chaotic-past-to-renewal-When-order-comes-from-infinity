@@ -5,6 +5,7 @@ const films = [
   {
     "key": "motivation",
     "label": "Motivation",
+    "page": 2,
     "title": "Ancient Chinese Mythology",
     "summary": "Pangu splits the primordial chaos with a single blow. Nüwa repairs the sky with stones that become part of it. These two ancient Chinese myths inspire the questions of merger and capture.",
     "files": [
@@ -17,6 +18,7 @@ const films = [
   {
     "key": "figure-1",
     "label": "Figure 1",
+    "page": 10,
     "title": "A single collision",
     "summary": "The third body rises as the fourth descends from infinity. Trace their last approach, the instant of contact and the motion of the merged body.",
     "files": [
@@ -33,6 +35,7 @@ const films = [
   {
     "key": "figure-2",
     "label": "Figure 2",
+    "page": 11,
     "title": "An almost periodic future",
     "summary": "A chaotic sequence of flights gives way to a remarkable pattern after the merger. The distance between the two equal masses nearly repeats, yet it has no period.",
     "files": [
@@ -49,6 +52,7 @@ const films = [
   {
     "key": "figure-3",
     "label": "Figure 3",
+    "page": 12,
     "title": "Permanent capture",
     "summary": "The fourth body passes between the other three and stays bound without a collision. The motion of all four bodies approaches a quasi-periodic solution exponentially fast.",
     "files": [
@@ -65,6 +69,7 @@ const films = [
   {
     "key": "figure-4",
     "label": "Figure 4",
+    "page": 13,
     "title": "Two speeds, two outcomes",
     "summary": "Only the incoming speed of the fourth body changes. Of the two speeds studied, the higher leads to a merger and the lower to permanent capture. Without the fourth body, the triple has a chaotic future.",
     "files": [
@@ -190,7 +195,11 @@ function showFilm(index, edition, autoplay, resume = 0, useRaw = false) {
   if (index) selectAudio(edition);
   $('#film-index').textContent = film.label;
   $('#film-name').textContent = film.title;
-  $('#summary').textContent = film.summary;
+  $('#synopsis').textContent = film.summary;
+  const reference = $('#paper-ref');
+  reference.href = 'paper.pdf#page=' + film.page;
+  reference.querySelector('span').textContent = 'Paper, p. ' + film.page;
+  reference.setAttribute('aria-label', 'Read ' + film.label + ' on page ' + film.page + ' of the paper (PDF, opens in a new tab)');
   $('.options .choice').hidden = !index;
   $('.original').hidden = !!index;
   setDownload($('.options .download'), index, edition);
